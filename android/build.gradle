@@ -9,7 +9,7 @@ buildscript {
     }
 
     dependencies {
-        classpath 'com.android.tools.build:gradle:7.3.0'
+        classpath 'com.android.tools.build:gradle:8.5.1'
         classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
     }
 }
@@ -46,7 +46,16 @@ android {
     }
 
     defaultConfig {
-        minSdkVersion 19
+        minSdkVersion 21
+        // This block is different from the one you use to link Gradle
+        // to your CMake or ndk-build script.
+        externalNativeBuild {
+          // For ndk-build, instead use the ndkBuild block.
+          cmake {
+          // Passes optional arguments to CMake.
+          arguments "-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON"
+        }
+      }
     }
 
     externalNativeBuild {
@@ -57,7 +66,7 @@ android {
 }
 
 def ndkVersionFromLocalProperties() {
-    return project.hasProperty('rive.ndk.version') ? project.getProperty('rive.ndk.version') : "25.1.8937393"
+    return project.hasProperty('rive.ndk.version') ? project.getProperty('rive.ndk.version') : android.ndkVersion
 }
 
 
